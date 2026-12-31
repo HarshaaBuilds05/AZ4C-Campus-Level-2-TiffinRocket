@@ -124,7 +124,7 @@ Working code you understand beats clever code you can't explain. Good luck.
 
 ### How to run
 
-Install dependencies and generate your personal dataset:
+Install the dependencies and generate your personal dataset:
 
 ```bash
 pip install -r requirements.txt
@@ -145,19 +145,19 @@ To inspect classification errors, run:
 python error_analysis.py
 ```
 
-The models train locally from the 600 labelled reviews the first time `classify()` is called. The generated dataset is not included in the repository.
+The models train locally using the 600 labelled reviews the first time `classify()` is called. The generated dataset is not included in the repository.
 
 ### Approach
 
 I used TF-IDF features with Logistic Regression, training separate models for theme and sentiment classification.
 
-I selected combined word and character features for theme classification and character features for sentiment classification based on five-fold cross-validation. See `RESEARCH.md` for the experiments and results.
+I selected combined word and character features for theme classification and character features for sentiment classification based on five-fold cross-validation. The experiments and evaluation results are documented in `RESEARCH.md`.
 
 ### What was hard
 
-One challenge was that scikit-learn versions name the regularisation setting differently. I use `C`, which works on both older and newer versions.
+One challenge was handling differences between scikit-learn versions. I use the `C` parameter for Logistic Regression, which is compatible with the supported versions.
 
-Another challenge was working with noisy labels, informal spelling, Hinglish, and reviews containing multiple complaints. I used text preprocessing and character-level features to help handle spelling variations.
+Another challenge was working with noisy labels, informal spelling, Hinglish, emojis, and reviews containing multiple complaints. I used text preprocessing and character-level features to help handle spelling variations while preserving useful information such as negation and emojis.
 
 ### What I would improve
 
