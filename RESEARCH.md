@@ -12,9 +12,7 @@ The supported themes are:
 
 `late_delivery`, `cold_food`, `wrong_item`, `rude_staff`, `price`, `app_issue`, and `other`.
 
-The sentiment labels are:
-
-`positive`, `negative`, and `neutral`.
+The sentiment labels are `positive`, `negative`, and `neutral`.
 
 The dataset contains 1,432 reviews, of which 600 are labelled and available for supervised training and evaluation. The remaining 832 reviews are unlabelled.
 
@@ -62,10 +60,10 @@ Separate models were trained for theme and sentiment classification because the 
 
 ### Selected configurations
 
-| Task | Selected features | Alpha parameter |
+| Task | Selected features | Logistic Regression C |
 |---|---|---:|
 | Theme classification | Combined word + character | 1.0 |
-| Sentiment classification | Character | 0.5 |
+| Sentiment classification | Character | 2.0 |
 
 The final configurations were selected using five-fold stratified cross-validation on the training portion of the dataset.
 
@@ -123,16 +121,16 @@ Cross-validation results for sentiment feature selection:
 
 The selected machine-learning models performed better than the rule-based baselines on the holdout evaluation.
 
-### Runtime and cost
+### Runtime, training time and cost
 
 The following are the measured prediction and training times from the local evaluation run.
 
-| Approach | Theme time per 1,000 | Sentiment time per 1,000 | Training time |
+| Approach | Theme prediction time per 1,000 | Sentiment prediction time per 1,000 | Training time |
 |---|---:|---:|---:|
 | Rule-based | 0.0227 sec | 0.0117 sec | Not applicable |
 | TF-IDF + Logistic Regression | 0.1653 sec | 0.1081 sec | 0.4227 sec (theme), 0.2346 sec (sentiment) |
 
-All times are measured locally and may vary with hardware and execution conditions.
+Prediction times are measured separately for theme and sentiment classification. Actual times may vary depending on hardware and execution conditions.
 
 **API cost:** ₹0. No paid external API was used.
 
@@ -192,7 +190,7 @@ No paid external AI API was used. Classification is performed locally using trai
 
 AI tools were used as development assistance for understanding the problem requirements, discussing model-selection options, debugging implementation issues, and improving documentation.
 
-The implementation and evaluation were run locally. The reported metrics are from the actual project evaluation output.
+The implementation and evaluation were run locally. The reported metrics are from the project's local evaluation output.
 
 ## 11. Conclusion
 
