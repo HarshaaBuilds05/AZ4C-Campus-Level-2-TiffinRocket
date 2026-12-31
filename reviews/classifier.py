@@ -81,7 +81,7 @@ def build_pipeline(
         (
             "classifier",
             LogisticRegression(
-                alpha=alpha,
+                C=1.0 / alpha,
                 class_weight="balanced",
                 max_iter=2000,
                 random_state=42,

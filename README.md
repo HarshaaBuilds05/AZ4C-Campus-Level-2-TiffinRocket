@@ -155,7 +155,7 @@ I selected combined word and character features for theme classification and cha
 
 ### What was hard
 
-One challenge was handling differences in the scikit-learn regularisation parameter API between versions. I updated the implementation to use the `alpha` parameter and set the required minimum scikit-learn version in `requirements.txt`.
+One challenge was that scikit-learn versions name the regularisation setting differently. I use `C`, which works on both older and newer versions.
 
 Another challenge was working with noisy labels, informal spelling, Hinglish, and reviews containing multiple complaints. I used text preprocessing and character-level features to help handle spelling variations.
 
