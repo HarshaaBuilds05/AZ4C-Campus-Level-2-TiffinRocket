@@ -1,0 +1,13 @@
+# Dataset
+data/reviews.csv
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Secrets
+.env
